@@ -3,268 +3,443 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Henrique — Dados, IA e Software</title>
-<meta name="description" content="Portfólio de projetos de dados, automação e software de Henrique, estudante de Tecnologia em Banco de Dados.">
+<title>Henrique: dados, IA e software</title>
+<meta name="description" content="Projetos de dados, IA e software: PDV para casa de shows, sistema de RH com análise de dados e finanças com IA.">
+<link rel="canonical" href="https://henrique-portfolio-six.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://henrique-portfolio-six.vercel.app/">
+<meta property="og:title" content="Henrique: dados, IA e software">
+<meta property="og:description" content="Projetos de dados, IA e software: PDV para casa de shows, sistema de RH com análise de dados e finanças com IA.">
+<meta property="og:image" content="https://henrique-portfolio-six.vercel.app/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Henrique: dados, IA e software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#031f47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23031f47'/%3E%3Cpath d='M9 7h5v7h4V7h5v18h-5v-7h-4v7H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
 <style>
+/* Azul e ferrugem saem da foto do topo: o fundo e a camisa. */
 :root{
-  --bg:#fafaf9; --surface:#ffffff; --text:#18181b; --muted:#71717a; --line:#e4e4e7;
-  --accent:#2563eb; --accent-soft:#eff6ff;
-  --tag-live:#15803d; --tag-live-bg:#f0fdf4;
-  --tag-public:#2563eb; --tag-public-bg:#eff6ff;
-  --tag-internal:#a16207; --tag-internal-bg:#fefce8;
+  --marinho:#031f47; --ferrugem:#ae4c1a;
+  --fundo:#fff; --texto:#0b1d38; --suave:#4b5a72; --linha:#d5dbe4;
+  --link:#a3440f; --botao:#031f47; --botao-texto:#fff;
+  --campo-led:#f6dccb;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0c0c0e; --surface:#151518; --text:#f4f4f5; --muted:#a1a1aa; --line:#27272a;
-    --accent:#60a5fa; --accent-soft:#172033;
-    --tag-live:#4ade80; --tag-live-bg:#0f2417;
-    --tag-public:#60a5fa; --tag-public-bg:#172033;
-    --tag-internal:#facc15; --tag-internal-bg:#2a2410;
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --fundo:#07142b; --texto:#eef2f8; --suave:#a9b6ca; --linha:#24344f;
+    --link:#ffa777; --botao:#fff; --botao-texto:#031f47; --campo-led:#3a2318;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#0c0c0e; --surface:#151518; --text:#f4f4f5; --muted:#a1a1aa; --line:#27272a;
-  --accent:#60a5fa; --accent-soft:#172033;
-  --tag-live:#4ade80; --tag-live-bg:#0f2417;
-  --tag-public:#60a5fa; --tag-public-bg:#172033;
-  --tag-internal:#facc15; --tag-internal-bg:#2a2410;
+:root[data-theme=dark]{
+  --fundo:#07142b; --texto:#eef2f8; --suave:#a9b6ca; --linha:#24344f;
+  --link:#ffa777; --botao:#fff; --botao-texto:#031f47; --campo-led:#3a2318;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--texto);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:800;font-stretch:75%;line-height:1;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ferrugem);outline-offset:3px;border-radius:4px}
+.faixa{max-width:1240px;margin:0 auto;padding-inline:20px}
+.pular{position:absolute;left:12px;top:-80px;background:#fff;color:#031f47;padding:10px 16px;z-index:9}
+.pular:focus{top:12px}
 
-/* Hero */
-header{padding:96px 0 72px;border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--muted)}
-h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 20px;font-weight:700}
-.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:620px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:border-color .15s}
-.btn:hover{border-color:var(--text)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn.primary:hover{opacity:.88}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;border:0;cursor:pointer;background:var(--botao);color:var(--botao-texto)}
+.botao:hover{text-decoration:underline;text-underline-offset:4px}
 
-.hero{display:flex;align-items:center;justify-content:space-between;gap:48px}
-.photo{width:220px;height:220px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex-shrink:0}
-@media (max-width:720px){
-  .hero{flex-direction:column-reverse;align-items:flex-start;gap:28px}
-  .photo{width:120px;height:120px}
+/* Topo */
+.topo{background:var(--marinho);color:#fff;overflow:hidden}
+.topo :focus-visible{outline-color:#fff}
+.menu{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.menu strong{font-weight:700;font-size:18px}
+.menu ul{display:flex;gap:clamp(16px,3vw,32px);list-style:none}
+.menu ul a{display:inline-flex;align-items:center;min-height:44px;color:#d3dcea;text-decoration:none;font-size:16px}
+.menu ul a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.abre{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,35vw,470px);gap:32px;align-items:end}
+.abre-texto{padding-block:clamp(28px,6vw,72px) clamp(40px,7vw,96px)}
+h1{font-size:min(13.6vw,190px);line-height:.86;margin-left:-.04em}
+.abre p{color:#d3dcea;font-size:clamp(17px,1.6vw,20px);max-width:34em;margin-top:clamp(24px,2.6vw,36px)}
+.abre .acoes{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:32px}
+.abre .botao{background:#fff;color:var(--marinho)}
+.abre .acoes a:not(.botao){display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:5px}
+.abre img{width:100%;align-self:end}
+
+/* Projetos: metade texto, metade campo de cor até a borda da tela */
+.titulo-secao{padding-block:clamp(56px,8vw,104px) clamp(28px,4vw,48px)}
+h2{font-size:clamp(38px,5vw,64px)}
+.titulo-secao p{color:var(--suave);max-width:36em;margin-top:14px}
+.projeto{--borda:max(20px,calc((100vw - 1240px)/2 + 20px));--meio:clamp(28px,5vw,80px);--alto:clamp(36px,5vw,80px);
+  display:grid;grid-template:"cabeca campo" auto "resto campo" 1fr/1fr 1fr;scroll-margin-top:12px}
+.cabeca{grid-area:cabeca;padding:var(--alto) var(--meio) 0 var(--borda)}
+.resto{grid-area:resto;padding:0 var(--meio) var(--alto) var(--borda)}
+.campo{grid-area:campo}
+.projeto:nth-of-type(even){grid-template-areas:"campo cabeca" "campo resto"}
+.projeto:nth-of-type(even)>:is(.cabeca,.resto){padding-inline:var(--meio) var(--borda)}
+.projeto h3{font-size:clamp(34px,4vw,52px)}
+.oque{font-size:19px;margin-top:10px}
+.estado{color:var(--suave);font-size:16px;margin-top:4px}
+.muda{margin-top:28px;display:grid;gap:18px}
+.muda dt{font-weight:700}
+.muda dd{color:var(--suave)}
+.muda div:last-child dd{color:var(--texto)}
+.feito{list-style:none;margin-top:24px;border-top:1px solid var(--linha)}
+.feito li{border-bottom:1px solid var(--linha);padding-block:10px}
+.feito b{font-weight:700}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:600;color:var(--link);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;width:fit-content}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+details ul{padding-left:20px;margin-top:6px}
+details li{margin-block:6px}
+details p{margin-top:14px}
+.tec{color:var(--suave);font-size:16px;margin-top:22px}
+.ir{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ir span{color:var(--suave);font-size:16px;flex:1 1 220px}
+
+.campo{display:grid;place-items:center;padding:clamp(32px,5vw,72px) clamp(20px,4vw,64px)}
+.campo-pdv{background:var(--ferrugem)}
+.campo-rh{background:var(--marinho);overflow:hidden}
+.campo-led{background:var(--campo-led)}
+.campo-rh img{width:min(1040px,142%);max-width:none;border-radius:8px;justify-self:start}
+.campo-led{grid-template-columns:repeat(2,minmax(0,270px));justify-content:center;gap:clamp(14px,2vw,28px)}
+.campo-led img{border-radius:clamp(18px,2.4vw,30px);box-shadow:0 0 0 clamp(5px,.6vw,8px) #0d0d0f}
+.campo-led img+img{margin-top:clamp(28px,5vw,72px)}
+
+/* Ficha do PDV */
+.maquina{width:min(330px,100%)}
+.boca{height:16px;border-radius:8px;background:#5c260b;position:relative;z-index:1}
+.saida{overflow:hidden;margin:-8px 14px 0;padding-bottom:10px}
+.ficha{background:#fff;color:#141414;font:500 15px/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:26px 16px 22px;white-space:pre;overflow:hidden;
+  --d:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%}
+.ficha b{font-weight:800;font-size:19px}
+.imprime{animation:sai .9s steps(14) both}
+@keyframes sai{from{transform:translateY(-100%)}to{transform:none}}
+.confere{color:#fff;margin-top:18px}
+.confere :focus-visible{outline-color:#fff}
+.confere p{font-size:16px;line-height:1.45}
+.confere form{display:flex;gap:8px;margin-top:12px}
+.confere input{flex:1;min-height:48px;border:0;border-radius:6px;padding:0 14px;font:600 18px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#141414;background:#fff}
+.confere input::placeholder{color:#6b6b6b;letter-spacing:0;text-transform:none;font-weight:400}
+.confere .botao{background:#031f47;color:#fff}
+.confere output{display:block;min-height:3em;margin-top:6px;font-weight:700}
+.confere .outra{background:none;border:0;color:#fff;padding:0;font-family:inherit;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+
+/* Ferramentas internas */
+table{width:100%;border-collapse:collapse;margin-bottom:clamp(56px,8vw,104px)}
+th,td{text-align:left;vertical-align:top;padding:20px 28px 20px 0;border-top:1px solid var(--linha);font-weight:400}
+thead th{border-top:0;padding-block:0 12px;font-weight:700}
+tbody th{width:27%;font-weight:700;font-size:20px;line-height:1.25}
+tbody th span{display:block;font-weight:400;font-size:16px;color:var(--suave);margin-top:6px}
+td:nth-child(2){color:var(--suave);width:33%}
+
+/* Sobre */
+.sobre{border-top:1px solid var(--linha);padding-block:clamp(56px,8vw,104px)}
+.sobre .faixa{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px)}
+.sobre h2{margin-bottom:22px}
+.sobre p+p{margin-top:16px}
+.sobre p{max-width:36em;font-size:18px}
+.sobre dl{align-self:end}
+.sobre dl div{padding-block:14px;border-top:1px solid var(--linha)}
+.sobre dt{font-weight:700}
+.sobre dd{color:var(--suave)}
+
+footer{background:var(--marinho);color:#fff;padding-block:clamp(56px,8vw,104px) 40px}
+footer :focus-visible{outline-color:#fff}
+footer p{color:#d3dcea;margin-top:14px;max-width:40em}
+footer .acoes{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+footer .botao{background:#fff;color:var(--marinho)}
+footer .acoes a:not(.botao){display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
+footer small{display:block;color:#a9b9d2;font-size:15px;margin-top:clamp(48px,7vw,88px)}
+
+@media (max-width:900px){
+  .abre{grid-template-columns:1fr;gap:0}
+  h1{font-size:min(24vw,190px)}
+  .abre-texto{padding-bottom:12px}
+  .abre img{width:min(340px,86vw);justify-self:end;margin-right:-10px}
+  .projeto,.projeto:nth-of-type(even){grid-template:"cabeca" auto "campo" auto "resto" auto/1fr}
+  .cabeca{padding-block:8px 28px}
+  .projeto+.projeto .cabeca{padding-top:20px}
+  .resto{padding-block:0 56px}
+  .projeto:nth-of-type(even)>:is(.cabeca,.resto){padding-inline:var(--borda)}
+  .campo-rh img{width:165%}
+  .sobre .faixa{grid-template-columns:1fr}
 }
-
-/* Sections */
-section{padding:72px 0;border-bottom:1px solid var(--line)}
-h2{font-size:28px;letter-spacing:-.02em;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:32px}
-
-/* Filters */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.filter{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-.filter[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-
-/* Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--muted);transform:translateY(-2px)}
-.tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{padding:3px 8px;border-radius:4px;font-size:11px}
-.tag.live{color:var(--tag-live);background:var(--tag-live-bg)}
-.tag.public{color:var(--tag-public);background:var(--tag-public-bg)}
-.tag.internal{color:var(--tag-internal);background:var(--tag-internal-bg)}
-.cat{color:var(--muted);font-size:11px}
-.card h3{font-size:20px;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:15px;flex:1}
-.stack{display:flex;gap:6px;flex-wrap:wrap}
-.stack span{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
-.card button.more{align-self:flex-start;font:inherit;font-weight:500;font-size:14px;background:none;border:none;color:var(--accent);cursor:pointer;padding:0}
-.card button.more:hover{text-decoration:underline}
-
-/* Dialog */
-dialog{border:none;border-radius:14px;max-width:680px;width:calc(100% - 32px);padding:0;background:var(--surface);color:var(--text);margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-.dlg{padding:32px;max-height:85vh;overflow:auto}
-.dlg h3{font-size:26px;letter-spacing:-.02em;margin:12px 0 4px}
-.dlg .one{color:var(--muted);margin-bottom:24px}
-.dlg h4{font-size:12px;margin:22px 0 8px;color:var(--muted)}
-.dlg ul{padding-left:18px}
-.dlg li{margin:4px 0}
-.dlg .close{position:sticky;top:0;float:right;font:inherit;font-size:22px;background:none;border:none;color:var(--muted);cursor:pointer;line-height:1}
-.dlg .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-
-/* About / skills */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
-.about p{color:var(--muted);margin-bottom:16px;font-size:17px}
-.skills h4{margin-bottom:10px;color:var(--muted)}
-.skills .stack{margin-bottom:22px}
-.skills .stack span{font-size:13px;color:var(--text)}
-
-footer{padding:72px 0 96px}
-footer h2{font-size:clamp(28px,4vw,40px)}
-.small{color:var(--muted);font-size:13px;margin-top:48px}
-
-@media (max-width:720px){
-  header{padding:64px 0 48px}
-  section{padding:56px 0}
-  .about{grid-template-columns:1fr;gap:24px}
-  .dlg{padding:24px}
+@media (max-width:700px){
+  thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+  tbody tr{display:block;border-top:1px solid var(--linha);padding-block:20px}
+  tbody th,tbody td,td:nth-child(2){display:block;width:auto;border:0;padding:0}
+  tbody td{margin-top:12px}
+  tbody td::before{content:attr(data-t);display:block;font-weight:700;color:var(--texto)}
 }
+@media (max-width:480px){.menu strong{display:none}.menu ul{gap:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.imprime{animation:none}}
 </style>
 </head>
 <body>
+<a class="pular" href="#projetos">Ir para os projetos</a>
 
-<header>
-  <div class="wrap hero">
-    <div class="hero-text">
-      <div class="eyebrow mono">Dados · IA · Software</div>
-      <h1>Henrique</h1>
-      <p class="lead">Estudante de Tecnologia em Banco de Dados. Construo sistemas e automações que resolvem problemas reais do dia a dia: do caixa de uma casa de shows ao cadastro de produtos de uma marca de moda.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projetos">Ver projetos</a>
-        <a class="btn" href="https://www.linkedin.com/in/henriquepietro/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/Henrique7915" target="_blank" rel="noopener">GitHub ↗</a>
+<header class="topo">
+  <div class="faixa">
+    <nav class="menu" aria-label="Principal">
+      <strong>Dados, IA e software</strong>
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="abre">
+      <div class="abre-texto">
+        <h1>Henrique</h1>
+        <p>Trabalho no administrativo de uma marca de moda, estudo Banco de Dados e construo a ferramenta que falta: do caixa de uma casa de shows à ficha técnica de cada lançamento. Quero crescer em dados e inteligência artificial.</p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a href="https://www.linkedin.com/in/henriquepietro/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Henrique7915" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
+      <img src="foto.webp" width="400" height="306" alt="Henrique sorrindo, de camisa polo cor de ferrugem">
     </div>
-    <img class="photo" src="foto.png" alt="Foto de Henrique" width="400" height="400">
   </div>
 </header>
 
 <main>
-<section id="projetos">
-  <div class="wrap">
-    <h2>Projetos</h2>
-    <p class="sub">Cada projeto mostra onde ele está: em uso, público ou como ferramenta interna.</p>
-    <div class="filters" role="group" aria-label="Filtrar projetos">
-      <button class="filter" aria-pressed="true" data-f="all">Todos</button>
-      <button class="filter" aria-pressed="false" data-f="dados">Dados</button>
-      <button class="filter" aria-pressed="false" data-f="ia">IA</button>
-      <button class="filter" aria-pressed="false" data-f="software">Software</button>
-      <button class="filter" aria-pressed="false" data-f="automacao">Automação</button>
+<section id="projetos" aria-labelledby="t-projetos">
+  <div class="faixa titulo-secao">
+    <h2 id="t-projetos">Como era e como ficou</h2>
+    <p>O problema que cada projeto resolve e o que mudou depois dele. As telas usam dados inventados.</p>
+  </div>
+
+  <article class="projeto" id="pdv">
+    <div class="cabeca">
+      <h3>PDV Hudson</h3>
+      <p class="oque">O caixa de uma casa de shows dentro da maquininha Cielo.</p>
+      <p class="estado">Em uso real</p>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="resto">
+      <dl class="muda">
+        <div><dt>Antes</dt><dd>Os caixas móveis precisavam vender rápido, dividir a conta e fechar o turno sem diferença entre a maquininha e o dinheiro da gaveta.</dd></div>
+        <div><dt>Agora</dt><dd>Cada operador entra com PIN, divide a conta entre Pix, cartão e dinheiro, e a maquininha imprime uma ficha por item. No fechamento, ele digita o que contou antes de ver o que o app registrou.</dd></div>
+      </dl>
+      <ul class="feito">
+        <li><b>41 testes automáticos</b> nas regras de venda, divisão e fechamento</li>
+        <li><b>App novo a cada envio</b> de código, montado pelo GitHub Actions</li>
+      </ul>
+      <details>
+        <summary>O que tem dentro e o que aprendi</summary>
+        <ul>
+          <li>Fichas com código de segurança contra falsificação</li>
+          <li>Sangria, cortesia e desconto, com senha do gerente quando precisa</li>
+          <li>Se o papel acaba no meio, imprime só as fichas que faltam</li>
+          <li>Relatório do turno e resumo da noite com todos os caixas</li>
+        </ul>
+        <p>Aprendi a integrar com hardware de pagamento, a transformar a rotina do caixa em regra e a escrever testes automáticos.</p>
+      </details>
+      <p class="tec">Kotlin, Android, API Cielo e GitHub Actions. O código é privado e só roda no terminal da Cielo.</p>
+    </div>
+    <div class="campo campo-pdv">
+      <div class="maquina">
+        <div class="boca"></div>
+        <div class="saida"><div class="ficha" id="ficha">CASA DE SHOWS
+------------------------
+<b>CERVEJA LATA</b>
+R$ 12,00
+------------------------
+Ficha 1/1  Venda 000128
+Codigo: K7XP
+Vendido por: Operador 2
+Caixa movel</div></div>
+        <div class="confere" id="confere" hidden>
+          <p>Cada ficha vale um item no bar, então ninguém pode inventar uma. Digite o código impresso, ou chute outro.</p>
+          <form id="form">
+            <input id="codigo" aria-label="Código da ficha" placeholder="Código" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="botao">Conferir</button>
+          </form>
+          <button class="outra" type="button" id="outra">Imprimir outra ficha</button>
+          <output id="resposta" for="codigo"></output>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="projeto" id="rh">
+    <div class="cabeca">
+      <h3>Sistema de RH e DP</h3>
+      <p class="oque">Folha, recrutamento e análise de pessoas no mesmo lugar.</p>
+      <p class="estado">Demonstração aberta</p>
+    </div>
+    <div class="resto">
+      <dl class="muda">
+        <div><dt>Antes</dt><dd>Folha, bônus, notas fiscais e recrutamento espalhados em planilhas, sem histórico nem controle de quem vê o quê.</dd></div>
+        <div><dt>Agora</dt><dd>Um banco só, com acesso por perfil e registro de cada alteração. O painel mostra número de pessoas, custo da folha, rotatividade e o funil de vagas.</dd></div>
+      </dl>
+      <ul class="feito">
+        <li><b>13 tabelas</b> em PostgreSQL com regra de acesso por linha</li>
+        <li><b>12 meses de folha</b> para filtrar por departamento e período</li>
+      </ul>
+      <details>
+        <summary>O que tem dentro e o que aprendi</summary>
+        <ul>
+          <li>Cadastro de colaboradores, folha, bônus e notas fiscais</li>
+          <li>Vagas, etapas do candidato e entrevistas</li>
+          <li>Trilha de auditoria que só aceita acréscimo</li>
+          <li>Estrutura do banco versionada em migrações</li>
+        </ul>
+        <p>Aprendi a modelar banco relacional, a proteger dado sensível por perfil e a transformar operação em indicador.</p>
+      </details>
+      <p class="tec">Next.js, TypeScript, PostgreSQL e Supabase.</p>
+      <p class="ir"><a class="botao" href="https://sistema-dp-three.vercel.app" target="_blank" rel="noopener">Abrir a demonstração</a> <span>Toque em “Entrar como visitante”.</span></p>
+    </div>
+    <div class="campo campo-rh">
+      <img src="rh.webp" width="1480" height="1075" loading="lazy" alt="Painel de análise com 38 colaboradores, folha de R$ 253 mil, rotatividade de 17,7% e gráficos de custo e pessoas por departamento">
+    </div>
+  </article>
+
+  <article class="projeto" id="ledgera">
+    <div class="cabeca">
+      <h3>Ledgera</h3>
+      <p class="oque">As contas da casa, com a fatura lida por IA.</p>
+      <p class="estado">Aberto ao público</p>
+    </div>
+    <div class="resto">
+      <dl class="muda">
+        <div><dt>Antes</dt><dd>Fatura de cartão em PDF é difícil de somar, e o casal não enxerga os gastos no mesmo lugar.</dd></div>
+        <div><dt>Agora</dt><dd>A IA lê o PDF e separa cada compra por categoria. A pessoa confere antes de gravar, e o app diz quanto ainda dá para gastar no mês.</dd></div>
+      </dl>
+      <ul class="feito">
+        <li><b>Assinaturas esquecidas</b> aparecem sozinhas, com o custo por ano</li>
+        <li><b>Outras IAs podem consultar</b> os dados por um servidor MCP com permissão</li>
+      </ul>
+      <details>
+        <summary>O que tem dentro e o que aprendi</summary>
+        <ul>
+          <li>Lançamento por texto e perguntas sobre os gastos</li>
+          <li>Previsão de como o mês fecha e aviso de categoria acima da média</li>
+          <li>Parcelas, faturas e contas recorrentes</li>
+          <li>Site com domínio próprio e páginas legais</li>
+        </ul>
+        <p>Aprendi a extrair dado de documento solto com IA, a deixar a decisão final com a pessoa e a explicar um produto para quem nunca o viu.</p>
+      </details>
+      <p class="tec">React Native, Expo, Supabase e API do Claude.</p>
+      <p class="ir"><a class="botao" href="https://ledgera.win" target="_blank" rel="noopener">Ver o site do Ledgera</a></p>
+    </div>
+    <div class="campo campo-led">
+      <img src="ledgera-inicio.webp" width="640" height="1385" loading="lazy" alt="Início do Ledgera: ainda pode gastar R$ 1.244,10 em dezembro">
+      <img src="ledgera-pulso.webp" width="640" height="1385" loading="lazy" alt="Tela Pulso: entradas, saídas, alertas de gasto e uma assinatura de R$ 478,80 por ano">
+    </div>
+  </article>
+</section>
+
+<section id="internas" aria-labelledby="t-internas">
+  <div class="faixa">
+    <div class="titulo-secao" style="padding-inline:0">
+      <h2 id="t-internas">Ferramentas internas</h2>
+      <p>Feitas para uma marca de moda e apresentadas sem dados da empresa.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Ferramenta</th><th scope="col">Antes</th><th scope="col">Agora</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ficha técnica automática <span>Excel, SQL, ERP Linx e Claude</span></th>
+          <td data-t="Antes">Preço, cores, tamanhos, tecidos e composição copiados à mão a cada lançamento, com risco de erro.</td>
+          <td data-t="Agora">A ficha se preenche no modelo da empresa, cruzando a planilha de preços com o banco do ERP.</td>
+        </tr>
+        <tr>
+          <th scope="row">Controle de romaneios <span>Excel e Google Sheets</span></th>
+          <td data-t="Antes">Remessas controladas de forma solta, sem ver o que foi enviado e o que faltava.</td>
+          <td data-t="Agora">Registro padronizado, com pendências e conferência de itens à vista.</td>
+        </tr>
+        <tr>
+          <th scope="row">Fluxo de conteúdo com IA <span>Claude e Google Flow</span></th>
+          <td data-t="Antes">Equipe pequena para manter as redes sociais sempre com post novo.</td>
+          <td data-t="Agora">Roteiros, legendas e prompts de vídeo padronizados na voz da marca, e métricas para escolher o próximo post.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section id="sobre">
-  <div class="wrap about">
+<section class="sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="faixa">
     <div>
-      <h2>Sobre</h2>
-      <p>Trabalho no administrativo de uma marca de moda, onde integro dados do ERP Linx com planilhas e bancos de dados para tirar processos do manual.</p>
-      <p>Uso ferramentas de IA como parte do processo: defino o problema, construo a solução com apoio de IA e testo com quem vai usar antes de considerar pronto.</p>
-      <p>Hoje curso Tecnologia em Banco de Dados e busco crescer nas áreas de dados e inteligência artificial.</p>
+      <h2 id="t-sobre">Como eu trabalho</h2>
+      <p>Começo olhando a rotina de quem faz. No administrativo da marca, integro o ERP Linx com planilhas e bancos de dados para tirar processos do manual.</p>
+      <p>Uso IA como parte do processo: defino o problema, construo a solução com apoio dela e testo com quem vai usar antes de considerar pronto.</p>
+      <p>Hoje curso Tecnologia em Banco de Dados.</p>
     </div>
-    <div class="skills">
-      <h4 class="mono">Dados</h4>
-      <div class="stack"><span>SQL</span><span>PostgreSQL</span><span>Supabase</span><span>Excel</span><span>Google Sheets</span></div>
-      <h4 class="mono">Software</h4>
-      <div class="stack"><span>TypeScript</span><span>Next.js</span><span>React</span><span>Kotlin</span><span>Vercel</span></div>
-      <h4 class="mono">IA</h4>
-      <div class="stack"><span>Claude</span><span>Engenharia de prompt</span><span>IA generativa</span></div>
-      <h4 class="mono">Negócio</h4>
-      <div class="stack"><span>ERP Linx</span><span>Rotinas administrativas</span></div>
-    </div>
+    <dl>
+      <div><dt>Dados</dt><dd>SQL, PostgreSQL, Supabase, Excel, Google Sheets</dd></div>
+      <div><dt>Software</dt><dd>TypeScript, React, Next.js, Kotlin, Vercel</dd></div>
+      <div><dt>IA</dt><dd>Claude, engenharia de prompt, IA generativa</dd></div>
+      <div><dt>Negócio</dt><dd>ERP Linx, rotinas administrativas</dd></div>
+    </dl>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="eyebrow mono">Contato</div>
-    <h2 style="margin:12px 0 24px">Vamos conversar?</h2>
-    <div class="actions" style="margin-top:0">
-      <a class="btn primary" href="https://www.linkedin.com/in/henriquepietro/" target="_blank" rel="noopener">Falar pelo LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/Henrique7915" target="_blank" rel="noopener">GitHub ↗</a>
+<footer id="contato">
+  <div class="faixa">
+    <h2>O que ainda é feito à mão aí?</h2>
+    <p>Me conta pelo LinkedIn. Por lá também respondo sobre dados, IA e os projetos desta página.</p>
+    <div class="acoes">
+      <a class="botao" href="https://www.linkedin.com/in/henriquepietro/" target="_blank" rel="noopener">Chamar no LinkedIn</a>
+      <a href="https://github.com/Henrique7915" target="_blank" rel="noopener">Ver o GitHub</a>
     </div>
-    <p class="small">Projetos internos são apresentados sem dados reais de clientes ou empresas.</p>
+    <small>As telas desta página usam dados inventados. Nenhum dado de cliente ou empresa aparece aqui.</small>
   </div>
 </footer>
 
-<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-
 <script>
-const T = {live:["Em uso real","live"], public:["Público","public"], demo:["Demo pública","public"], internal:["Ferramenta interna","internal"]};
-const P = [
-  {id:"rh", status:"demo", cat:"Dados / RH", f:["dados","software"], name:"Sistema de RH e DP",
-   one:"Gestão de pessoas com folha, recrutamento, auditoria e um painel de análise de dados.",
-   stack:["Next.js","TypeScript","PostgreSQL","Supabase"],
-   problem:"Rotinas de departamento pessoal espalhadas em planilhas: folha, bônus, notas fiscais e recrutamento sem histórico nem controle de acesso.",
-   built:["Cadastro de colaboradores, folha de pagamento, bônus e notas fiscais","Recrutamento e seleção com etapas de candidatos","Permissões por perfil e trilha de auditoria das ações","Painel de análise: headcount, custo da folha, turnover e funil de recrutamento","Banco modelado em PostgreSQL com migrações versionadas"],
-   learned:"Modelagem de banco relacional, segurança por perfil (RLS) e como transformar dados operacionais em indicadores.",
-   note:"A demo usa uma empresa fictícia e dados inventados.",
-   links:[["Abrir demo ↗","https://sistema-dp-three.vercel.app"]]},
-  {id:"pdv", status:"live", cat:"Software / Varejo", f:["software"], name:"PDV Hudson",
-   one:"App de ponto de venda para maquininha Cielo Smart, usado nos caixas de uma casa de shows.",
-   stack:["Kotlin","Android","API Cielo","GitHub Actions"],
-   problem:"Caixas móveis precisavam vender rápido, dividir pagamentos e fechar o turno sem divergência entre a maquininha e o dinheiro na gaveta.",
-   built:["Abertura de caixa por operador com PIN","Pagamento dividido entre Pix, débito, crédito e dinheiro","Fichas impressas por item com código de segurança contra falsificação","Sangria, cortesia e desconto com senha do gerente","Fechamento com conferência às cegas: maquininha × app","Testes automatizados do núcleo e APK gerado a cada envio"],
-   learned:"Integração com hardware de pagamento, regras de negócio de caixa e testes automatizados.",
-   note:"Código privado; roda apenas no terminal Cielo, por isso não há demo online.",
-   links:[]},
-  {id:"ledgera", status:"public", cat:"IA / Finanças", f:["ia","software"], name:"Ledgera",
-   one:"Organização financeira com IA para casais: lê faturas em PDF e monta um orçamento compartilhado.",
-   stack:["React","Vite","Tailwind","Claude API","Cloudflare"],
-   problem:"Faturas de cartão em PDF são difíceis de consolidar; casais não têm uma visão clara e compartilhada dos gastos.",
-   built:["A IA lê as faturas, categoriza cada compra e responde perguntas sobre os gastos","Orçamento doméstico compartilhado","Landing page com domínio próprio e páginas legais","Status honesto de cada recurso: funcionando, em desenvolvimento ou planejado"],
-   learned:"Extração de dados não estruturados com IA, publicação com domínio próprio e comunicação de produto.",
-   links:[["Abrir site ↗","https://ledgera.win"]]},
-  {id:"ficha", status:"internal", cat:"Dados / Automação", f:["dados","automacao"], name:"Ficha técnica automática",
-   one:"Preenche fichas técnicas de produtos cruzando a planilha de preços com o banco do ERP Linx.",
-   stack:["Excel","SQL","ERP Linx","Claude"],
-   problem:"Cada lançamento exigia copiar à mão preço, cores, tamanhos, tecidos e composição para a ficha técnica, com risco de erro de digitação.",
-   built:["Leitura da planilha de preços do mês","Consulta ao banco do ERP para tecidos e composição","Preenchimento automático da ficha no modelo da empresa"],
-   learned:"Consulta a bancos de ERP, cruzamento de fontes de dados e automação de processos administrativos.",
-   note:"Ferramenta interna; apresentada sem dados da empresa.",
-   links:[]},
-  {id:"romaneio", status:"internal", cat:"Dados / Logística", f:["dados","automacao"], name:"Controle de romaneios",
-   one:"Acompanhamento de remessas de envio e recebimento em planilhas estruturadas.",
-   stack:["Excel","Google Sheets"],
-   problem:"Remessas controladas de forma solta, sem visão rápida do que foi enviado e do que está pendente.",
-   built:["Registro padronizado de romaneios","Visão de pendências e conferência de itens"],
-   learned:"Estruturação de dados operacionais para consulta rápida.",
-   note:"Ferramenta interna; apresentada sem dados da empresa.",
-   links:[]},
-  {id:"conteudo", status:"internal", cat:"IA / Conteúdo", f:["ia","automacao"], name:"Fluxo de conteúdo com IA",
-   one:"Roteiros, prompts de vídeo e análise de desempenho de posts para uma marca de moda.",
-   stack:["Claude","Google Flow","Engenharia de prompt"],
-   problem:"Produzir conteúdo frequente para redes sociais com equipe pequena.",
-   built:["Instruções reutilizáveis para gerar roteiros e legendas na voz da marca","Prompts padronizados para vídeos gerados por IA","Leitura de métricas para decidir o próximo conteúdo"],
-   learned:"Engenharia de prompt e uso de IA generativa num fluxo de trabalho real.",
-   links:[]}
-];
-const grid=document.getElementById("grid"), dlg=document.getElementById("dlg"), body=document.getElementById("dlgBody");
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function render(f){
-  grid.innerHTML=P.filter(p=>f==="all"||p.f.includes(f)).map(p=>`
-  <article class="card">
-    <div class="tags"><span class="tag mono ${T[p.status][1]}">${T[p.status][0]}</span><span class="cat mono">${p.cat}</span></div>
-    <h3>${esc(p.name)}</h3><p>${esc(p.one)}</p>
-    <div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join("")}</div>
-    <button class="more" data-id="${p.id}">Ler case →</button>
-  </article>`).join("");
+{
+  // Ficha de demonstração. O segredo é sorteado a cada visita e não tem relação com o do app.
+  const $ = (id) => document.getElementById(id)
+  const LETRAS = 'ACDEFHJKLMNPQRTUVWXY3479'
+  const ITENS = [['CERVEJA LATA', 'R$ 12,00'], ['AGUA SEM GAS', 'R$ 6,00'], ['CAIPIRINHA', 'R$ 24,00'], ['PORCAO DE FRITAS', 'R$ 32,00']]
+  let segredo, venda = 128, item = 0
+
+  const calcular = async (n) => {
+    const h = new Uint8Array(await crypto.subtle.sign('HMAC', segredo, new TextEncoder().encode('ficha ' + n)))
+    return Array.from(h.slice(0, 4), (b) => LETRAS[b % LETRAS.length]).join('')
+  }
+  const imprimir = async (animar) => {
+    const [nome, preco] = ITENS[item], linha = '-'.repeat(24)
+    const agora = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '')
+    const negrito = document.createElement('b')
+    negrito.textContent = nome
+    const f = $('ficha')
+    f.replaceChildren(`CASA DE SHOWS\n${linha}\n`, negrito, `\n${preco}\n${linha}\nFicha 1/1  Venda ${String(venda).padStart(6, '0')}\nCodigo: ${await calcular(venda)}\nVendido por: Operador 2\nCaixa movel\n${agora}`)
+    if (animar) { f.classList.remove('imprime'); void f.offsetWidth; f.classList.add('imprime') }
+  }
+  const iniciar = async () => {
+    segredo = await crypto.subtle.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+    await imprimir(false)
+    $('confere').hidden = false
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const lido = $('codigo').value.replace(/[\s-]/g, '').toUpperCase()
+      if (lido.length < 4) return void ($('resposta').textContent = 'O código tem 4 letras ou números.')
+      $('resposta').textContent = lido === await calcular(venda)
+        ? `Ficha verdadeira: ${ITENS[item][0].toLowerCase()}, venda ${venda}.`
+        : 'Código não confere. Essa ficha não saiu desta maquininha.'
+    })
+    $('outra').addEventListener('click', () => {
+      venda++; item = (item + 1) % ITENS.length
+      $('codigo').value = ''; $('resposta').textContent = ''
+      imprimir(true)
+    })
+  }
+  // Sem criptografia no navegador, fica só a ficha impressa.
+  if (globalThis.crypto?.subtle) iniciar().catch(() => {})
 }
-function open(id){
-  const p=P.find(x=>x.id===id);
-  body.innerHTML=`<button class="close" aria-label="Fechar">×</button>
-  <div class="tags"><span class="tag mono ${T[p.status][1]}">${T[p.status][0]}</span><span class="cat mono">${p.cat}</span></div>
-  <h3>${esc(p.name)}</h3><p class="one">${esc(p.one)}</p>
-  <h4 class="mono">Problema</h4><p>${esc(p.problem)}</p>
-  <h4 class="mono">O que construí</h4><ul>${p.built.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
-  <h4 class="mono">O que aprendi</h4><p>${esc(p.learned)}</p>
-  <h4 class="mono">Tecnologias</h4><div class="stack">${p.stack.map(s=>`<span>${s}</span>`).join("")}</div>
-  ${p.note?`<p class="small" style="margin-top:20px">${esc(p.note)}</p>`:""}
-  ${p.links.length?`<div class="links">${p.links.map(([t,u])=>`<a class="btn primary" href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`:""}`;
-  dlg.showModal();
-  body.querySelector(".close").onclick=()=>dlg.close();
-}
-grid.addEventListener("click",e=>{const b=e.target.closest(".more"); if(b) open(b.dataset.id);});
-dlg.addEventListener("click",e=>{if(e.target===dlg) dlg.close();});
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".filter").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  render(b.dataset.f);
-});
-render("all");
 </script>
 </body>
 </html>
